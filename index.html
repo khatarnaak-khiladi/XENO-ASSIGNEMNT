@@ -1750,6 +1750,7 @@
 
     <script>
         // ===== AUTHENTICATION =====
+        console.log('Auth script loaded');
         const DEMO_USER = {
             username: 'Shashank',
             password: 'Don.shashank'
@@ -1948,6 +1949,15 @@
 
         function buildSegment() {
             const name = document.getElementById('segmentName').value;
+            if (name && name.trim()) {
+                showAlert(`🎯 Segment "${name}" created successfully!`, 'success');
+                closeModal('buildSegmentModal');
+                const segInput = document.getElementById('segmentName');
+                if (segInput) segInput.value = '';
+            } else {
+                showAlert('❌ Please enter a segment name', 'info');
+            }
+        }
 
         // Create New Offer Function
         function createNewOffer() {
